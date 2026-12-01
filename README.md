@@ -40,4 +40,4 @@
 
 <img width="363" height="174" alt="损失系数消融" src="https://github.com/user-attachments/assets/bef13d41-7be6-49cc-a14c-a6ee3c282034" />
 
-ASCR 损失权重。 实验固定检测损失权重 $lambda_1$，仅调整尺度一致性损失权重 $lambda_2$。采用完整 OART 的权重设置后，两项指标分别达到 74.0% 和 52.1%。
+ASCR 损失权重。 实验固定检测损失权重 $\lambda_1$，仅调整尺度一致性损失权重 $\lambda_2$。采用完整 OART 的权重设置后，两项指标分别达到 74.0% 和 52.1%。
