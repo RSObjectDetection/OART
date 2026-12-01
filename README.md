@@ -29,6 +29,15 @@
 在实际高阈值对应的保留数量 $K_0$ 下，完整 DCPR 的伪标签精度为 86.40%，比原始分数高 2.20 个百分点，说明在伪标签数量相同的条件下，DCPR有助于将更多正确的候选框排到前面。
 
 # 四、消融实验
+为评估 OART 对关键超参数的敏感性，我们在 DIOR 数据集的 10% 标注设置下，分别考察公式（9）中的密度与冲突惩罚系数、DCPR 的邻域 IoU 阈值，以及 ASCR 的损失权重。
 <img width="418" height="202" alt="DCPR系数消融" src="https://github.com/user-attachments/assets/4ddd9835-85d9-458d-a08c-411f03fbbb06" />
+
+密度与冲突惩罚系数。 公式（9）中的 $alpha$ 和 $beta$ 分别控制局部候选框密度和邻域冲突对伪标签可靠性评分的惩罚强度。实验逐一调整两个系数，并通过将其中一个置零来考察对应惩罚项的贡献。当两者同时置零时，可靠性分数 \(Q_i\) 等于候选框自身的质量分数，仍用于后续的分级监督。该组设置用于评估引入邻域信息对检测性能的影响。
+
 <img width="393" height="201" alt="IOU阈值消融" src="https://github.com/user-attachments/assets/e13faa90-fe4b-4094-bc1f-bbd62e19ce34" />
+
+邻域 IoU 阈值。 阈值 \(\tau_n\) 决定哪些 pre-NMS 候选框参与局部密度与邻域冲突的计算。较低的阈值允许重叠程度较低的候选框参与计算，较高的阈值则将邻域限制在重叠程度更高的候选框。通过比较不同阈值下的检测精度，可以评估 OART 对邻域范围的敏感性。
+
 <img width="363" height="174" alt="损失系数消融" src="https://github.com/user-attachments/assets/bef13d41-7be6-49cc-a14c-a6ee3c282034" />
+
+ASCR 损失权重。 实验固定检测损失权重 $lambda_1$，仅调整尺度一致性损失权重 $lambda_2$。采用完整 OART 的权重设置后，两项指标分别达到 74.0% 和 52.1%。
