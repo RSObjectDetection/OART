@@ -41,7 +41,7 @@
 
 密度与冲突惩罚系数。 公式（9）中的 $\alpha$ 和 $\beta$ 分别控制局部候选框密度和邻域冲突对伪标签可靠性评分的惩罚强度。实验逐一调整两个系数，用于评估引入邻域信息对检测性能的影响。
 
-<img width="393" height="201" alt="IOU阈值消融" src="https://github.com/user-attachments/assets/e13faa90-fe4b-4094-bc1f-bbd62e19ce34" />
+<img width="369" height="200" alt="IOU阈值消融" src="https://github.com/user-attachments/assets/577cc272-eb4e-4e22-a86b-ab90e7ea519c" />
 
 邻域 IoU 阈值。 阈值 $\tau_n$ 决定哪些 pre-NMS 候选框参与局部密度与邻域冲突的计算。较低的阈值允许重叠程度较低的候选框参与计算，较高的阈值则将邻域限制在重叠程度更高的候选框。通过比较不同阈值下的检测精度，可以评估 OART 对邻域范围的敏感性。
 
