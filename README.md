@@ -18,7 +18,7 @@ At the retention count $K_0$ corresponding to the actual high threshold, the ful
 ### 2.2 Visualization of Pseudo-label Reliability
 
 <p align="center">
-<img width="800" height="913" alt="dcpr_reliability_visualization_2" src="https://github.com/user-attachments/assets/b11fd350-1bfa-44b2-91af-b198cf8af4c8" />
+<img width="800" height="913" alt="dcpr_reliability_visualization_compress" src="https://github.com/user-attachments/assets/0806a923-e8fa-4453-9bc4-0220c7035eb0" />
 </p>
 
 Using ship scenes from the DIOR dataset, the figure illustrates how DCPR incorporates neighboring candidates to assess pseudo-label reliability. Solid boxes denote the current candidates, while white dashed boxes indicate the pre-NMS neighbors whose IoU with the current candidate exceeds the specified threshold and which contribute to reliability estimation.
